@@ -10,8 +10,29 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 0) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_17_073142) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
+  create_table "setups", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "name"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "trades", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "date"
+    t.string "direction"
+    t.float "entry_price"
+    t.float "exit_price"
+    t.text "notes"
+    t.bigint "setup_id"
+    t.string "ticker"
+    t.datetime "updated_at", null: false
+    t.index ["setup_id"], name: "index_trades_on_setup_id"
+  end
+
+  add_foreign_key "trades", "setups"
 end

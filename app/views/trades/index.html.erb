@@ -1,0 +1,37 @@
+<div class="container">
+  <h1><strong>Trades</strong></h1>
+  <table class="table">
+    <tr>
+      <td>Date</td>
+      <td>Ticker</td>
+      <td>Direction</td>
+      <td>Entry Price</td>
+      <td>Exit Price</td>
+      <td>P&L</td>
+      <td></td>
+    </tr>
+
+    <% @trades.each do |trade| %>
+      <tr>
+        <td><%= trade.date %></td>
+        <td><%= trade.ticker %></td>
+        <td><%= trade.direction %></td>
+        <td><%= trade.entry_price %></td>
+        <td><%= trade.exit_price %></td>
+        <td><%= trade.direction == "long" ? trade.exit_price - trade.entry_price : trade.entry_price - trade.exit_price%></td>
+        <td><strong><%= link_to "X", trade_path(trade), data: { turbo_method: :delete}, class: "text-decoration-none link-dark" %></strong></td>
+        </tr>
+    <% end %>
+  </table>
+
+  <div class="form-container border p-3 mt-5">
+  <%= simple_form_for @trade do |f| %>
+    <%= f.input :date %>
+    <%= f.input :ticker, collection: ["NQ", "ES"], include_blank: false %>
+    <%= f.input :direction, collection: ["long", "short"], include_blank: false %>
+    <%= f.input :entry_price %>
+    <%= f.input :exit_price %>
+    <%= f.submit %>
+  <% end %>
+  </div>
+</div>
